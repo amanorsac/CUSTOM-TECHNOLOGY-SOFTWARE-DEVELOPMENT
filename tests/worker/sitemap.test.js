@@ -19,7 +19,7 @@ describe('GET /sitemap.xml', () => {
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     const o = 'https://ctsd.example';
     for (const p of ['/', '/solutions', '/industries/business', '/industries/church',
-      '/industries/education', '/industries/nonprofit', '/designs', '/demo/', '/about', '/start', '/mockup',
+      '/industries/education', '/industries/nonprofit', '/designs', '/demo/', '/about', '/founder', '/start', '/mockup',
       '/lab/', '/lab/particles', '/lab/workshop', '/lab/gallery', '/lab/playground']) {
       expect(locs).toContain(o + p);
     }
@@ -66,7 +66,7 @@ describe('client drafts under /preview/ stay out of search', () => {
 
 describe('absolute head URLs on static HTML', () => {
   it('/, /designs and /about get absolute canonical, og:url, og:image, twitter:image', async () => {
-    for (const [path, canon, img] of [['/', 'https://ctsd.example/', 'brand/og-default'], ['/designs', 'https://ctsd.example/designs', 'og/designs'], ['/about', 'https://ctsd.example/about', 'og/about']]) {
+    for (const [path, canon, img] of [['/', 'https://ctsd.example/', 'brand/og-default'], ['/designs', 'https://ctsd.example/designs', 'og/designs'], ['/about', 'https://ctsd.example/about', 'og/about'], ['/founder', 'https://ctsd.example/founder', 'og/founder']]) {
       const res = await get(path);
       expect(res.status).toBe(200);
       const html = await res.text();
