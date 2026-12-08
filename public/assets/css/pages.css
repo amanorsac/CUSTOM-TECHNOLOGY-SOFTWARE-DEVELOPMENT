@@ -218,7 +218,6 @@
 .flinks__list span { font-size: var(--fs-small); color: var(--slate); overflow-wrap: anywhere; }
 
 @media (max-width: 960px) {
-  .plats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flinks { grid-template-columns: minmax(0, 1fr); }
   .flinks__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -281,6 +280,7 @@
 .mq__glyph { font-size: .8125rem; color: var(--ember); }
 @keyframes marquee { to { transform: translateX(-100%); } }
 
+@media (max-width: 960px) { .plats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 479.98px) { .plat { padding: 20px 16px 18px; } .plat__logo { width: 36px; height: 36px; } }
 @media (prefers-reduced-motion: reduce) {
   .term__cmd, .term__caret, .plat::after, .plat__meta i, .term-log span, .mq__track { animation: none; }
