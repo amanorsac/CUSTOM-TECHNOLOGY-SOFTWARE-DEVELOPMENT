@@ -49,6 +49,7 @@ test.describe('FALONE Couture draft', () => {
   });
 
   test('every colour reads clearly on its dress page', async ({ page }) => {
+    test.setTimeout(120000); // 19 contrast scans
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const d of ['ombre', 'satin', 'lace']) {
       await page.goto(`${F}/${d}/`);
@@ -88,7 +89,7 @@ test.describe('FALONE Couture draft', () => {
         await page.waitForTimeout(1300);
         const fig = await box('.fig.on'); // the rust figure's shoulder and olive's hand reach past the word only below or beside it
         const last = await page.evaluate(() => { const t = document.querySelector('.open h1 span').firstChild; const g = document.createRange(); g.setStart(t, t.length - 1); g.setEnd(t, t.length); const b = g.getBoundingClientRect(); return { x: b.right, y: b.top + b.height * 0.55 }; });
-        const alpha = await page.evaluate(async ({ x, y, f }) => { const im = document.querySelector('.fig.on'); const c = new OffscreenCanvas(im.naturalWidth, im.naturalHeight); const g = c.getContext('2d'); g.drawImage(im, 0, 0); return g.getImageData((x - f.x) / f.width * c.width, (y - f.y) / f.height * c.height, 1, 1).data[3]; }, { x: last.x - 12, y: last.y, f: { x: fig.x, y: fig.y, width: fig.width, height: fig.height } });
+        const alpha = await page.evaluate(async ({ x, y, f }) => { const im = document.querySelector('.fig.on'); const c = Object.assign(document.createElement('canvas'), { width: im.naturalWidth, height: im.naturalHeight }); const g = c.getContext('2d'); g.drawImage(im, 0, 0); return g.getImageData((x - f.x) / f.width * c.width, (y - f.y) / f.height * c.height, 1, 1).data[3]; }, { x: last.x - 12, y: last.y, f: { x: fig.x, y: fig.y, width: fig.width, height: fig.height } });
         expect(alpha, `the final letter at ${width}, dress ${i}`).toBeLessThan(128);
       }
     }
@@ -182,7 +183,8 @@ test.describe('FALONE Couture draft', () => {
     await page.keyboard.press('Tab'); await page.keyboard.press('Space'); await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
     await expect(page.locator('[data-added]')).toContainText('Ombré in Rust added.');
-    await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
+    // Safari skips links on Tab unless the visitor turns that on, so focus the link directly.
+    await page.getByRole('link', { name: 'View bag' }).focus(); await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/bag\/$/);
     await page.getByRole('button', { name: 'Order on WhatsApp' }).press('Enter');
     await expect(page.locator('[data-text]')).toHaveText("Hello FALONE Couture, I'd like to order:\n1 x Ombré kaftan, Rust, size M\nPlease confirm the price and delivery.", { useInnerText: true });
