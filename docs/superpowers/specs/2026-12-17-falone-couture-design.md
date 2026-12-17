@@ -170,3 +170,12 @@ None of these block the mock: WhatsApp number, logo file, photos without the wat
 ## Out of scope
 
 Real payments, stock, accounts, delivery pricing, a back office, a custom domain and currency switching.
+
+## Changes made while building
+
+Where these differ from the sections above, these are what was built.
+
+- The home opening uses three cut-out figures (rust, magenta, olive), each standing on a page flooded with its own colour.
+- Photos are served at 640, 1200 and, where the source allows, 1800 px wide.
+- The Ombré chapter fades from purple to rust as it scrolls, with a cream glow behind the photo, until the visitor picks a colour.
+- `node scripts/falone-build.mjs` writes the seven pages from the catalogue.

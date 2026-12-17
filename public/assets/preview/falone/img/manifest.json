@@ -1,0 +1,375 @@
+{
+ "ombre-purple-1": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-purple-2": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-purple-full": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-rust-1": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-rust-2": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-rust-3": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-rust-full": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-pair": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-green-1": {
+  "widths": [
+   640,
+   811
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-green-full": {
+  "widths": [
+   640,
+   965
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-blue-1": {
+  "widths": [
+   640,
+   811
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-blue-full": {
+  "widths": [
+   640,
+   965
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-red-1": {
+  "widths": [
+   640,
+   907
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-burgundy-cream-1": {
+  "widths": [
+   640,
+   965
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-cream-burgundy-1": {
+  "widths": [
+   640,
+   965
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-pink-red-1": {
+  "widths": [
+   640,
+   811
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-pink-red-full": {
+  "widths": [
+   640,
+   965
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-charcoal-1": {
+  "widths": [
+   640,
+   811
+  ],
+  "ratio": "2 / 3"
+ },
+ "ombre-charcoal-full": {
+  "widths": [
+   640,
+   965
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-sky-1": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-sky-2": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-sky-full": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-magenta-1": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-magenta-2": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-magenta-3": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-magenta-full": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-pair": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-soft-pink-1": {
+  "widths": [
+   640,
+   811
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-soft-pink-full": {
+  "widths": [
+   640,
+   965
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-hot-pink-1": {
+  "widths": [
+   640,
+   811
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-hot-pink-full": {
+  "widths": [
+   640,
+   965
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-black-1": {
+  "widths": [
+   640,
+   666
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-white-1": {
+  "widths": [
+   640,
+   791
+  ],
+  "ratio": "2 / 3"
+ },
+ "satin-bw-full": {
+  "widths": [
+   640,
+   965
+  ],
+  "ratio": "2 / 3"
+ },
+ "lace-mustard-1": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "ratio": "2 / 3"
+ },
+ "lace-mustard-2": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "lace-mustard-full": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "lace-olive-1": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "ratio": "2 / 3"
+ },
+ "lace-olive-2": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "lace-olive-3": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "lace-olive-full": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "lace-pair": {
+  "widths": [
+   640,
+   1200
+  ],
+  "ratio": "2 / 3"
+ },
+ "lace-black-1": {
+  "widths": [
+   640,
+   811
+  ],
+  "ratio": "2 / 3"
+ },
+ "lace-black-2": {
+  "widths": [
+   640,
+   811
+  ],
+  "ratio": "2 / 3"
+ },
+ "lace-white-1": {
+  "widths": [
+   640,
+   811
+  ],
+  "ratio": "2 / 3"
+ },
+ "lace-white-2": {
+  "widths": [
+   640,
+   813
+  ],
+  "ratio": "2 / 3"
+ },
+ "cut-rust": {
+  "heights": [
+   [
+    1000,
+    365,
+    1000
+   ],
+   [
+    1700,
+    621,
+    1700
+   ]
+  ],
+  "ratio": "831 / 2274"
+ },
+ "cut-magenta": {
+  "heights": [
+   [
+    1000,
+    380,
+    1000
+   ],
+   [
+    1700,
+    645,
+    1700
+   ]
+  ],
+  "ratio": "702 / 1849"
+ },
+ "cut-olive": {
+  "heights": [
+   [
+    1000,
+    589,
+    1000
+   ],
+   [
+    1700,
+    1001,
+    1700
+   ]
+  ],
+  "ratio": "1084 / 1841"
+ }
+}
