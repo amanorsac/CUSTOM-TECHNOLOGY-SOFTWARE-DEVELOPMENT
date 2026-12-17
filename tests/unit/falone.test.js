@@ -29,7 +29,11 @@ describe('catalogue', () => {
     }
   });
   it('calls the images made in the gpt folder colour previews, and shoot photos not', () => {
-    for (const { c } of all) for (const p of c.photos) expect(p.alt.startsWith('Colour preview')).toBe(c.status === 'made-to-order');
+    for (const { c } of all) for (const p of c.photos) {
+      expect(p.alt.startsWith('Colour preview')).toBe(c.status === 'made-to-order');
+      const source = readFileSync('scripts/falone-assets.mjs', 'utf8').match(new RegExp(`'${p.id}': \\['([^']+)'`))[1];
+      expect(source.startsWith('gpt'), p.id).toBe(c.status === 'made-to-order');
+    }
   });
   it('falls back to the first colour', () => {
     const lace = findDress(cat, 'lace');

@@ -22,7 +22,7 @@ function watch(page) {
 }
 
 test.describe('FALONE Couture draft', () => {
-  for (const width of [375, 1280]) {
+  for (const width of [320, 375, 1280]) {
     for (const path of PAGES) {
       test(`${path} is sound at ${width}px`, async ({ page }) => {
         const problems = watch(page);
@@ -76,7 +76,7 @@ test.describe('FALONE Couture draft', () => {
   });
 
   test('nothing covers the opening headline', async ({ page }) => {
-    for (const width of [360, 390, 820, 1280, 1440, 1920]) {
+    for (const width of [320, 360, 390, 820, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 860 });
       await page.goto(F + '/');
       const box = (s) => page.locator(s).boundingBox();
@@ -235,6 +235,58 @@ test.describe('FALONE Couture draft', () => {
     await expect(page.locator('[data-bag-count]')).toHaveText('0');
     expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('Test Customer');
     expect(problems).toEqual([]);
+  });
+
+  test('going Back with "My measurements" chosen still shows the fields', async ({ page }) => {
+    await page.route('**/preview/falone/**', async (r) => { const res = await r.fetch(); await r.fulfill({ response: res, headers: { ...res.headers(), 'cache-control': 'no-store' } }); });
+    await page.goto(F + '/lace/?colour=black');
+    await page.getByRole('radio', { name: 'My measurements' }).check();
+    await page.goto(F + '/shop/');
+    await page.goBack();
+    const chosen = await page.getByRole('radio', { name: 'My measurements' }).isChecked();
+    await expect(page.locator('[data-measures]')).toBeVisible({ visible: chosen });
+    await page.getByRole('button', { name: 'Add to bag' }).click();
+    await expect(page.locator(chosen ? '[data-err="bust"]' : '[data-err="size"]')).toBeVisible();
+  });
+
+  test('a filled button shows its focus ring', async ({ page }) => {
+    await page.goto(F + '/ombre/');
+    await page.locator('[name="qty"]').focus();
+    await page.keyboard.press('Tab');
+    const b = page.getByRole('button', { name: 'Add to bag' });
+    await expect(b).toBeFocused();
+    const [ring, bg] = await b.evaluate((e) => [getComputedStyle(e).outlineColor, getComputedStyle(document.body).backgroundColor]);
+    expect(ring).not.toBe(bg);
+  });
+
+  test('the bag says when a piece is at its limit', async ({ page }) => {
+    await page.goto(F + '/ombre/');
+    await page.getByRole('radio', { name: 'M', exact: true }).check();
+    await page.getByLabel('Quantity').selectOption('5');
+    await page.getByRole('button', { name: 'Add to bag' }).click();
+    await expect(page.locator('[data-added]')).toContainText('added.');
+    await page.getByRole('button', { name: 'Add to bag' }).click();
+    await expect(page.locator('[data-added]')).toContainText('the most you can add');
+  });
+
+  test('the checkout follows a bag changed in another tab', async ({ page, context }) => {
+    await page.goto(F + '/bag/');
+    await page.evaluate((v) => localStorage.setItem('falone-bag', v), BAG);
+    await page.goto(F + '/checkout/');
+    await expect(page.locator('[data-summary] li')).toHaveCount(2);
+    const other = await context.newPage();
+    await other.goto(F + '/bag/');
+    await other.getByRole('button', { name: 'Remove Lace kaftan, Black' }).click();
+    await expect(page.locator('[data-summary] li')).toHaveCount(1);
+  });
+
+  test('photos made as colour previews say so in the shop and on the home page', async ({ page }) => {
+    await page.goto(F + '/shop/');
+    await expect(page.locator('.card[data-status="made-to-order"]', { hasText: 'colour preview' })).toHaveCount(13);
+    await page.goto(F + '/');
+    await expect(page.locator('.bar', { hasText: 'Colour preview' })).toHaveCount(13);
+    await page.locator('.chapter-satin').getByRole('button', { name: /^Black/ }).click();
+    await expect(page.locator('.chapter-satin [data-status]')).toHaveText('Made to order, colour preview');
   });
 
   test('an empty bag cannot reach the checkout', async ({ page }) => {

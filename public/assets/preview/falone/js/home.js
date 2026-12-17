@@ -1,5 +1,5 @@
 import { findDress, colourOrFirst } from './catalogue.js';
-import { cat, still, flood, showPhoto, statusText } from './theme.js';
+import { cat, still, flood, showPhoto, statusNote } from './theme.js';
 
 // ---- The opening: three dresses, each on its own colour ----
 const all = (s) => [...document.querySelectorAll(`.open ${s}`)];
@@ -27,6 +27,12 @@ pause.addEventListener('click', () => { playing = !playing; run(); });
 still.addEventListener('change', () => { if (still.matches) { playing = false; run(); } });
 run();
 
+// On phones the headline sits below the header, however tall the visitor's text size makes it.
+const header = document.querySelector('.top');
+new ResizeObserver(() => {
+  if (!document.body.classList.contains('menu-open')) document.querySelector('.open').style.setProperty('--top', `${header.offsetHeight}px`);
+}).observe(header);
+
 // ---- The three chapters ----
 for (const el of document.querySelectorAll('.chapter')) {
   const dress = findDress(cat, el.dataset.dress);
@@ -38,7 +44,7 @@ for (const el of document.querySelectorAll('.chapter')) {
     flood(el, c);
     buttons.forEach((x) => x.setAttribute('aria-pressed', x === b));
     el.querySelector('[data-name]').textContent = c.name;
-    el.querySelector('[data-status]').textContent = statusText(c);
+    el.querySelector('[data-status]').textContent = statusNote(c);
     el.querySelector('[data-link]').href = `/preview/falone/${dress.slug}/?colour=${c.slug}`;
     showPhoto(img, c.photos[0]);
   }));

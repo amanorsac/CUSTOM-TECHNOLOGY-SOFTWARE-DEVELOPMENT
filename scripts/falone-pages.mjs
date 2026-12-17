@@ -3,6 +3,7 @@ const BASE = '/preview/falone';
 const ASSETS = '/assets/preview/falone';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const label = (c) => (c.status === 'ready' ? 'Ready now' : 'Made to order');
+const note = (c) => (c.status === 'ready' ? 'Ready now' : 'Made to order, colour preview');
 const vars = (c) => `--bg:${c.bg};--ink:${c.ink};--fade:${c.fade}`;
 
 export function renderPages(cat, manifest) {
@@ -81,7 +82,7 @@ ${main}
     <div class="swatches" role="group" aria-label="${d.name} colours">
       ${d.colours.map((x) => `<button type="button" data-set="${x.slug}" aria-pressed="${x === c}" aria-label="${x.name}, ${label(x).toLowerCase()}">${dot(d, x)}</button>`).join('\n      ')}
     </div>
-    <p class="now" role="status"><b data-name>${c.name}</b> <span data-status>${label(c)}</span></p>
+    <p class="now" role="status"><b data-name>${c.name}</b> <span data-status>${note(c)}</span></p>
     <a class="btn" data-link href="${BASE}/${d.slug}/?colour=${c.slug}">See the ${d.name} kaftan</a>
   </div>${d.slug === 'lace' ? '\n  <div class="lace-edge" aria-hidden="true"></div>' : ''}
 </section>`;
@@ -106,7 +107,7 @@ ${cat.dresses.map(chapter).join('\n')}
 <section class="strip" aria-labelledby="strip-h">
   <h2 id="strip-h" class="rise">Shop by colour</h2>
   <ul class="bars">
-    ${cat.dresses.flatMap((d) => d.colours.map((c) => `<li class="bar bar-${d.slug}" style="${vars(c)}"><a href="${BASE}/${d.slug}/?colour=${c.slug}">${photo(c.photos[0], '320px', { alt: '' })}<span><b>${c.name}</b> ${d.name}</span></a></li>`)).join('\n    ')}
+    ${cat.dresses.flatMap((d) => d.colours.map((c) => `<li class="bar bar-${d.slug}" style="${vars(c)}"><a href="${BASE}/${d.slug}/?colour=${c.slug}">${photo(c.photos[0], '320px', { alt: '' })}<span><b>${c.name}</b> ${d.name}${c.status === 'ready' ? '' : ' <small>Colour preview</small>'}</span></a></li>`)).join('\n    ')}
   </ul>
 </section>
 <section class="how" aria-labelledby="how-h">
@@ -139,7 +140,7 @@ ${cat.dresses.map((d) => `<section class="rack" data-rack="${d.slug}" aria-label
   <h2 id="r-${d.slug}">${d.name}</h2>
   <p class="rack-line">${d.shape}</p>
   <ul class="cards">
-    ${d.colours.map((c) => `<li class="card" data-status="${c.status}" data-family="${c.family}" style="${vars(c)}"><a href="${BASE}/${d.slug}/?colour=${c.slug}">${photo(c.photos[0], '(max-width: 600px) 46vw, (max-width: 1000px) 30vw, 23vw')}<span class="card-t"><b>${c.name}</b><span>${label(c)}</span></span></a></li>`).join('\n    ')}
+    ${d.colours.map((c) => `<li class="card" data-status="${c.status}" data-family="${c.family}" style="${vars(c)}"><a href="${BASE}/${d.slug}/?colour=${c.slug}">${photo(c.photos[0], '(max-width: 600px) 46vw, (max-width: 1000px) 30vw, 23vw')}<span class="card-t"><b>${c.name}</b><span>${note(c)}</span></span></a></li>`).join('\n    ')}
   </ul>
 </section>`).join('\n')}
 <div class="none" data-none hidden><p>No kaftan matches those filters.</p><button class="btn" type="button" data-clear>Clear filters</button></div>`,
@@ -185,7 +186,7 @@ ${cat.dresses.map((d) => `<section class="rack" data-rack="${d.slug}" aria-label
     <noscript><p>Choosing a colour and ordering need JavaScript. Every colour is shown below.</p></noscript>
   </div>
 </article>
-<noscript><ul class="cards plain">${d.colours.map((x) => `<li class="card" style="${vars(x)}">${photo(x.photos[0], '30vw')}<span class="card-t"><b>${x.name}</b><span>${label(x)}</span></span></li>`).join('')}</ul></noscript>
+<noscript><ul class="cards plain">${d.colours.map((x) => `<li class="card" style="${vars(x)}">${photo(x.photos[0], '30vw')}<span class="card-t"><b>${x.name}</b><span>${note(x)}</span></span></li>`).join('')}</ul></noscript>
 <section class="others" aria-labelledby="others-h">
   <h2 id="others-h">The other collections</h2>
   <ul>

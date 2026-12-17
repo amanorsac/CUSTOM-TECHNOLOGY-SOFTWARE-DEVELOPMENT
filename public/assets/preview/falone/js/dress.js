@@ -1,5 +1,5 @@
 import { findDress, colourOrFirst } from './catalogue.js';
-import { addLine, readBag, writeBag, MEASURES } from './bag.js';
+import { addLine, readBag, writeBag, countPieces, MEASURES, MAX_QTY } from './bag.js';
 import { cat, flood, showPhoto, smallPhoto, statusText, bagCount } from './theme.js';
 
 const piece = document.querySelector('.piece');
@@ -17,6 +17,7 @@ function view(i) {
   thumbs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === at));
 }
 stage.addEventListener('keydown', (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return; // Alt+Left is the browser's Back
   const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
   if (step) { e.preventDefault(); view(at + step); }
 });
@@ -72,8 +73,12 @@ function error(name, text = '') {
 }
 form.querySelectorAll('[name="size"]').forEach((r) => r.addEventListener('change', () => { showMeasures(); error('size'); }));
 
+// Going Back, the browser may restore the chosen size after this script has run.
+addEventListener('pageshow', showMeasures);
+
 form.addEventListener('submit', (e) => {
   e.preventDefault();
+  showMeasures();
   added.textContent = '';
   const bad = [];
   const size = form.elements.size.value;
@@ -91,11 +96,13 @@ form.addEventListener('submit', (e) => {
     }
   }
   if (bad.length) { bad[0].focus(); return; }
-  const bag = addLine(readBag(cat), { dress: dress.slug, colour: colour.slug, size, measurements, qty: Number(form.elements.qty.value) });
+  const before = readBag(cat);
+  const bag = addLine(before, { dress: dress.slug, colour: colour.slug, size, measurements, qty: Number(form.elements.qty.value) });
   if (!writeBag(bag)) { added.textContent = 'Your browser is blocking storage, so the bag cannot be kept.'; return; }
   bagCount(bag);
   const link = Object.assign(document.createElement('a'), { href: '/preview/falone/bag/', textContent: 'View bag' });
-  added.replaceChildren(`${dress.name} in ${colour.name} added. `, link);
+  const full = countPieces(bag) - countPieces(before) < Number(form.elements.qty.value);
+  added.replaceChildren(full ? `Your bag now has ${MAX_QTY} of this piece, the most you can add. ` : `${dress.name} in ${colour.name} added. `, link);
 });
 
 choose(new URLSearchParams(location.search).get('colour'));

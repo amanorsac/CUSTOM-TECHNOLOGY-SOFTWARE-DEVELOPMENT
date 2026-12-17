@@ -6,15 +6,20 @@ import { cat, bagCount } from './theme.js';
 
 const $ = (s) => document.querySelector(s);
 const form = $('[data-pay]');
-const bag = readBag(cat);
+let bag = readBag(cat);
 const list = () => bag.map((l) => Object.assign(document.createElement('li'), {
   textContent: `${l.qty} x ${findDress(cat, l.dress).name} kaftan, ${findColour(cat, l.dress, l.colour).name}, ${sizeText(l)}`,
 }));
 
-if (bag.length) {
+function open() {
+  bag = readBag(cat);
+  if (!bag.length) { location.replace('/preview/falone/bag/'); return; }
   $('[data-form-wrap]').hidden = false;
   $('[data-summary]').replaceChildren(...list());
-} else location.replace('/preview/falone/bag/');
+}
+open();
+// The bag can change in another tab while this form is open.
+addEventListener('storage', () => { if ($('[data-done]').hidden) open(); });
 addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 
 const RULES = {

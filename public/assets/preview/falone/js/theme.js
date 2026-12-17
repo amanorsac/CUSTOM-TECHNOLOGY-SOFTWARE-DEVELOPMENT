@@ -10,6 +10,8 @@ export function flood(el, colour) {
   for (const k of ['bg', 'ink', 'fade']) el.style.setProperty(`--${k}`, colour[k]);
 }
 export const statusText = (c) => (c.status === 'ready' ? 'Ready now' : 'Made to order');
+// Made-to-order photos are colour previews, not photos of a finished dress.
+export const statusNote = (c) => (c.status === 'ready' ? 'Ready now' : 'Made to order, colour preview');
 export const smallPhoto = (id) => `${IMG}/${id}-${cat.widths[id][0]}.webp`;
 
 // Points an <img> at another photo, fading it in once it has loaded. Only the latest request wins.
