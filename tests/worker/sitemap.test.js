@@ -51,7 +51,7 @@ describe('client drafts under /preview/ stay out of search', () => {
   });
 
   it('every /preview/ response carries X-Robots-Tag noindex, nofollow', async () => {
-    for (const p of ['/preview/kezia-woods', '/preview/no-such-draft']) {
+    for (const p of ['/preview/kezia-woods', '/preview/sound-light-fair', '/preview/no-such-draft']) {
       const res = await get(p);
       expect(res.headers.get('x-robots-tag'), p).toBe('noindex, nofollow');
     }
