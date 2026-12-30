@@ -87,7 +87,7 @@ button{cursor:pointer}
 .card{text-decoration:none;display:block}.card .pic{display:block;aspect-ratio:1;border-radius:18px;overflow:hidden;margin-bottom:10px}
 .card b{font-weight:700;font-size:18px;line-height:1.2;display:block}
 .card.pp .pic{aspect-ratio:4/5}
-.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.days{align-items:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .day{background:#fff;border-radius:20px;overflow:hidden;border:2px solid var(--line)}
 .day h2,.day h3{font-size:27px;padding:18px 18px 4px}.day>p{padding:0 18px 10px}
 .pl li{border-top:2px solid var(--sand)}
@@ -170,7 +170,7 @@ button{cursor:pointer}
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 8px}
 .quick button,.quick a{border:0;border-radius:18px;padding:16px;text-align:start;background:var(--navy);color:var(--cream);min-height:104px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;font:700 21px/1.1 Gabarito,sans-serif}
 .quick svg{width:30px;height:30px;fill:none;stroke:var(--amber);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.quick :first-child{background:var(--amber);color:var(--night)}.quick :first-child svg{stroke:var(--night)}
+.quick>:first-child{background:var(--amber);color:var(--night)}.quick>:first-child svg{stroke:var(--night)}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:14px 0 26px;background:#fff;border-radius:18px;border:2px solid var(--line)}
 .nums a{padding:14px 16px;text-decoration:none}.nums a+a{border-left:2px solid var(--line)}.nums b{display:block;font:800 34px/1 Gabarito,sans-serif}
 .rows{display:grid;gap:10px}
@@ -229,3 +229,4 @@ textarea{min-height:88px;resize:vertical}
  .site .pl a,.site .pl .it{grid-template-columns:78px minmax(0,1fr);padding:12px 14px}.site .pl a>:nth-child(3),.site .pl .it>:nth-child(3){grid-column:2;justify-self:start}
  dialog{width:100vw;margin:auto 0 0;border-radius:24px 24px 0 0}.ctl .n{margin-left:0;width:100%}.toast{bottom:12px;width:calc(100vw - 24px);justify-content:space-between}}
 @media(prefers-reduced-motion:no-preference){.livedot::before{animation:bl 1.6s infinite}@keyframes bl{50%{opacity:.35}}}
+@media(max-width:820px){#app.navy~.toast{bottom:92px}}
