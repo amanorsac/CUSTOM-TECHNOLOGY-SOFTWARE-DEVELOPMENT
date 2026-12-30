@@ -6,6 +6,7 @@
 :root{--navy:#16284C;--night:#0E1A33;--blue:#3A5796;--sky:#C9D3EA;--cream:#FBF4E4;--sand:#ECE3CF;--amber:#FFB547;--red:#E8481C;--redink:#B9320E;--pink:#D9337F;--ink:#16284C;--soft:#555D75;--line:#DDD2BA;
  --print:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='48'%3E%3Crect width='48' height='48' fill='%23D9337F'/%3E%3Crect x='48' width='48' height='48' fill='%23FFB547'/%3E%3Ccircle cx='24' cy='24' r='20' fill='%23FBF4E4'/%3E%3Ccircle cx='24' cy='24' r='13' fill='%23E8481C'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%23FBF4E4'/%3E%3Cpath d='M48 0a24 24 0 0 1 24 24A24 24 0 0 1 48 0zM96 0a24 24 0 0 1-24 24A24 24 0 0 1 96 0zM48 48a24 24 0 0 1 24-24A24 24 0 0 1 48 48zM96 48a24 24 0 0 1-24-24A24 24 0 0 1 96 48z' fill='%236B2C86'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
 body{margin:0;color-scheme:light;background:var(--cream);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
